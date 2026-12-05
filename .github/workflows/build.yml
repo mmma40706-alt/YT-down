@@ -29,6 +29,13 @@ jobs:
           }
           EOF
 
+      - name: Fix Kotlin code errors
+        run: |
+          F=YTdown/app/src/main/java/com/ytdown/app/MainActivity.kt
+          sed -i 's/val hint = TextView/val hintView = TextView/' $F
+          sed -i 's/card\.addView(hint)/card.addView(hintView)/' $F
+          sed -i 's/singleLine = true/setSingleLine(true)/' $F
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
