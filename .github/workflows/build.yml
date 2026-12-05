@@ -14,6 +14,21 @@ jobs:
       - name: Unzip project
         run: unzip -q YTdown-Android-Project-fixed.zip
 
+      - name: Fix Java and Kotlin target
+        run: |
+          cat >> YTdown/app/build.gradle <<'EOF'
+
+          android {
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = '17'
+              }
+          }
+          EOF
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
